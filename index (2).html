@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sukoon Grove | Breath, movement and quiet</title>
+<meta name="description" content="Yoga, breathwork, meditation and weekend retreats for a calmer life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1f2557; --indigo-2:#2d3580; --mist:#eeeaf8; --paper:#fbfaff;
+  --saffron:#f0b43c; --ink:#171a3a; --soft:#5b5f86; --line:#d9d4ee;
+  --serif:'Fraunces',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-weight:300}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:16px}
+section{padding:88px 0}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-size:1.5rem;color:var(--indigo)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem;font-weight:400}
+nav a:hover{color:var(--indigo-2);text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--indigo);color:#fff;font-weight:400;border:2px solid var(--indigo);cursor:pointer;font:inherit;font-weight:400;transition:background .2s,color .2s}
+.btn:hover{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--indigo)}
+.btn.ghost:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.menu{display:none;background:none;border:0;font-size:1.6rem;color:var(--indigo);cursor:pointer}
+
+/* placeholders: replace background with your own photo, e.g. url('img/hero.jpg') */
+.ph{background:linear-gradient(160deg,var(--indigo-2),var(--indigo) 55%,#4a3f8f);background-size:cover;background-position:center;position:relative;overflow:hidden}
+.ph::after{content:attr(data-label);position:absolute;left:14px;bottom:12px;font-size:.75rem;color:rgba(255,255,255,.75)}
+.ph.warm{background-image:linear-gradient(160deg,#f6c768,#e58f5c 60%,#a64f6b)}
+.ph.sky{background-image:linear-gradient(160deg,#9fb3ff,#6d78d6 60%,#3a3c8f)}
+.ph.rose{background-image:linear-gradient(160deg,#e9b8d8,#b077c2 60%,#5b3f95)}
+
+/* hero */
+.hero{padding:72px 0 96px;background:var(--mist)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);color:var(--indigo)}
+.hero p{font-size:1.15rem;color:var(--soft);margin:24px 0 32px;max-width:48ch}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 24px 24px;width:100%}
+.now{margin-top:36px;padding:18px 22px;border-left:4px solid var(--saffron);background:#fff;border-radius:0 16px 16px 0;max-width:460px}
+.now small{color:var(--soft)}
+.now strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--indigo)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about .pair .ph{border-radius:20px;aspect-ratio:3/4}
+.about .pair .ph:nth-child(2){margin-top:40px}
+.about p{color:var(--soft);margin-bottom:16px}
+blockquote{font-family:var(--serif);font-size:1.35rem;color:var(--indigo);border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+
+/* programs */
+.programs{background:var(--indigo);color:#fff}
+.programs h2{color:#fff}
+.programs .lead{color:#c9ccf0;max-width:56ch;margin-bottom:48px}
+.list{border-top:1px solid rgba(255,255,255,.2)}
+.row{display:grid;grid-template-columns:110px 1fr 1.3fr auto;gap:28px;align-items:center;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.row .ph{height:76px;border-radius:14px}
+.row h3{font-size:1.55rem}
+.row p{color:#c9ccf0;font-size:.97rem}
+.row a{color:var(--saffron);font-weight:400;white-space:nowrap}
+.row a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* events */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px 22px 22px 6px;overflow:hidden}
+.card .ph{aspect-ratio:16/10}
+.card div.body{padding:22px}
+.tag{display:inline-block;font-size:.8rem;background:var(--mist);color:var(--indigo);padding:3px 12px;border-radius:999px;margin-bottom:10px}
+.card h3{font-size:1.4rem;margin-bottom:6px}
+.card p{color:var(--soft);font-size:.95rem}
+
+/* community */
+.community{background:var(--mist)}
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.way{padding:24px;border:1px solid var(--line);background:#fff;border-radius:18px}
+.way h3{font-size:1.25rem;margin-bottom:8px;color:var(--indigo)}
+.way p{color:var(--soft);font-size:.93rem}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-family:var(--serif);font-size:1.25rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'+';font-size:1.5rem;color:var(--indigo-2);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);margin-top:10px;max-width:60ch}
+
+/* contact */
+.contact{background:var(--paper);border-top:1px solid var(--line)}
+.contact .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;margin-top:36px}
+.info p{margin-bottom:20px}
+.info small{display:block;color:var(--soft)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:1px solid var(--line);padding:28px;border-radius:24px}
+label{display:flex;flex-direction:column;font-size:.9rem;gap:6px;color:var(--soft)}
+label.full,form .btn{grid-column:1/-1}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.msg{grid-column:1/-1;color:var(--indigo-2);font-weight:400;min-height:1.4em}
+
+footer{background:var(--ink);color:#b9bce6;padding:36px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.float{position:fixed;right:20px;bottom:20px;z-index:30;box-shadow:0 8px 24px rgba(23,26,58,.3)}
+
+@media(max-width:900px){
+  .hero .wrap,.about .wrap,.faq .wrap,.contact .grid{grid-template-columns:1fr}
+  .arch{max-width:340px}
+  .cards{grid-template-columns:1fr}
+  .ways{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:80px 1fr;gap:6px 18px}
+  .row p,.row a{grid-column:2}
+  .menu{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--paper);border-bottom:1px solid var(--line);padding:16px 24px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:14px}
+  .bar>.btn{display:none}
+  section{padding:64px 0}
+  form{grid-template-columns:1fr}
+}
+@media(max-width:520px){.ways{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* photos hosted by Unsplash (free licence); needs internet. To use your own: background-image:url('img/yourfile.jpg') */
+.ph{background-image:url('https://images.unsplash.com/photo-1608405059861-b21a68ae76a2?auto=format&fit=crop&w=1400&q=80'),linear-gradient(160deg,#2d3580,#4a3f8f);background-position:center 35%}
+.ph.warm{background-image:url('https://images.unsplash.com/photo-1687180948630-2780c8b3f7f6?auto=format&fit=crop&w=1400&q=80'),linear-gradient(160deg,#f6c768,#a64f6b)}
+.ph.sky{background-image:url('https://images.unsplash.com/photo-1647796853261-a4112c2ba315?auto=format&fit=crop&w=1400&q=80'),linear-gradient(160deg,#9fb3ff,#3a3c8f)}
+.ph.rose{background-image:url('https://images.unsplash.com/photo-1627809381945-be54dcb628d2?auto=format&fit=crop&w=1400&q=80'),linear-gradient(160deg,#e9b8d8,#5b3f95)}
+.ph::after{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home">Sukoon Grove</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false" id="menuBtn">&#9776;</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="https://wa.me/920000000000" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Slow down. Breathe. Begin again.</h1>
+      <p>Sukoon Grove offers yoga, breathwork and silent sitting for people who want a steadier mind and a lighter day. No experience needed, just a mat and an open hour.</p>
+      <div class="cta">
+        <a class="btn" href="#events">See upcoming sessions</a>
+        <a class="btn ghost" href="#programs">Browse programs</a>
+      </div>
+      <div class="now">
+        <small>Next session</small>
+        <strong>Sunday Breath &amp; Stillness Circle</strong>
+        <small>Sunday, 10:00 am, Garden Hall</small>
+      </div>
+    </div>
+    <div class="ph arch" data-label="Hero photo: replace me"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="pair">
+      <div class="ph warm" data-label="Photo 1"></div>
+      <div class="ph sky" data-label="Photo 2"></div>
+    </div>
+    <div>
+      <h2>A quiet place to practise</h2>
+      <p>We teach simple tools for stress: how to breathe, how to move gently, and how to sit with your own thoughts without fighting them.</p>
+      <p>Sessions run in a garden hall and travel to partner venues in nearby cities. Beginners and long-time practitioners share the same room.</p>
+      <blockquote>“Calm is a skill. It improves with practice, like anything else.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <h2>Practices for an ordinary week</h2>
+    <p class="lead">Pick one class or build a routine. Every program is taught step by step.</p>
+    <div class="list">
+      <div class="row"><div class="ph"></div><h3>Calm Breath</h3><p>Rhythmic breathing patterns that settle the nervous system in ten minutes.</p><a href="#contact">Ask about dates</a></div>
+      <div class="row"><div class="ph warm"></div><h3>Slow Yoga</h3><p>Long-held, gentle postures for tired shoulders, hips and backs.</p><a href="#contact">Ask about dates</a></div>
+      <div class="row"><div class="ph rose"></div><h3>Sound Rest</h3><p>Lie back while singing bowls fill the room. Deep rest without effort.</p><a href="#contact">Ask about dates</a></div>
+      <div class="row"><div class="ph sky"></div><h3>Silent Sitting</h3><p>Guided then silent meditation, from beginner sits to a full quiet morning.</p><a href="#contact">Ask about dates</a></div>
+      <div class="row"><div class="ph"></div><h3>Weekend Retreat</h3><p>Two days away from screens with movement, meals and long stretches of quiet.</p><a href="#contact">Ask about dates</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <h2>What’s on this month</h2>
+    
+    <div class="cards">
+      <article class="card"><div class="ph sky" data-label="Event photo"></div><div class="body"><span class="tag">Meditation, open</span><h3>Sunday Stillness Circle</h3><p>Sunday, 10:00 am. Garden Hall. Bring a cushion if you have one.</p></div></article>
+      <article class="card"><div class="ph warm" data-label="Event photo"></div><div class="body"><span class="tag">Yoga, open</span><h3>Weekday Slow Yoga</h3><p>Tuesday and Thursday, 7:00 am. Mats provided.</p></div></article>
+      <article class="card"><div class="ph" data-label="Event photo"></div><div class="body"><span class="tag">Retreat, limited seats</span><h3>Quiet Weekend</h3><p>Two days of practice and rest. Message us to reserve a place.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="wrap">
+    <h2>Practise with others</h2>
+    <p style="color:var(--soft);max-width:56ch">There is no membership and no application. People simply turn up, practise and stay in touch.</p>
+    <div class="ways">
+      <div class="way"><h3>Join a circle</h3><p>First-timers are always welcome.</p></div>
+      <div class="way"><h3>Practise weekly</h3><p>Short classes that fit around work.</p></div>
+      <div class="way"><h3>Volunteer</h3><p>Help set up, welcome guests, make tea.</p></div>
+      <div class="way"><h3>Share a meal</h3><p>Simple food after Sunday sessions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div>
+      <h2>Before your first session</h2>
+      <p style="color:var(--soft);margin-bottom:24px">Short answers to what people ask us most.</p>
+      <a class="btn ghost" href="#contact">Ask us something else</a>
+    </div>
+    <div>
+      <details open><summary>Do I need experience?</summary><p>No. Every practice is explained from the start, and you can go at your own pace.</p></details>
+      <details><summary>Who can join?</summary><p>Anyone over 16. If you have a medical condition, tell the teacher before class.</p></details>
+      <details><summary>What should I bring?</summary><p>Comfortable clothes and a water bottle. We provide mats and cushions.</p></details>
+      <details><summary>Is it connected to a religion?</summary><p>No. The practices are open to people of every faith and none.</p></details>
+      <details><summary>Are sessions free?</summary><p>Some circles are free, others have a fee. Write to us for current details.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p style="color:var(--soft)">Questions, dates, or a retreat you’re curious about? Write here or message on WhatsApp.</p>
+    <div class="grid">
+      <div class="info">
+        <p><small>Phone / WhatsApp</small>+92 000 0000000</p>
+        <p><small>Email</small>hello@yourdomain.com</p>
+        <p><small>Location</small>Your venue name, Your area, Your city</p>
+        <a class="btn" href="https://wa.me/920000000000" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+      <form id="form">
+        <label>Full name<input name="name" required placeholder="Your name"></label>
+        <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Phone<input name="phone" placeholder="+92"></label>
+        <label>I’m interested in
+          <select name="topic"><option>Calm Breath</option><option>Slow Yoga</option><option>Sound Rest</option><option>Silent Sitting</option><option>Weekend Retreat</option></select>
+        </label>
+        <label class="full">Message<textarea name="message" rows="4" placeholder="Tell us what you’d like to know"></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Sukoon Grove</span><span>Photos: Unsplash (Amau Mexia, Lluis Bazan, Marea Wellness, petr sidorov)</span></div>
+</footer>
+
+<a class="btn float" href="https://wa.me/920000000000" target="_blank" rel="noopener">Chat on WhatsApp</a>
+
+<script>
+const b=document.getElementById('menuBtn'),n=document.getElementById('nav');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('msg').textContent='Thanks, we’ve got your message. (Connect this form to email or WhatsApp to receive it.)';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
